@@ -1,0 +1,14 @@
+{
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.0.0/asset.schema.json",
+  "schema": 1,
+  "name": "forked-stake",
+  "title": "Forked stake",
+  "description": "An adjustable forked branch for Blender, cut to a point at one end: for holding up poles, spits and lines.",
+  "version": "1.0.0",
+  "type": "model",
+  "license": "CC0-1.0",
+  "repository": "https://github.com/StoryUniverseStudio/forked-stake",
+  "blender": {
+    "tested": "5.3"
+  }
+}
