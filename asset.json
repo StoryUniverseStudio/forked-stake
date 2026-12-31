@@ -1,22 +1,146 @@
 {
-  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.7.1/asset.schema.json",
   "schema": 1,
   "name": "forked-stake",
   "title": "Forked stake",
   "description": "An adjustable forked branch for Blender, cut to a point at one end: for holding up poles, spits and lines.",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "type": "model",
   "license": "CC0-1.0",
   "repository": "https://github.com/StoryUniverseStudio/forked-stake",
-  "tags": [
-    "branch",
-    "camping",
-    "outdoor",
-    "stake",
-    "wood"
-  ],
+  "tags": ["branch", "camping", "outdoor", "stake", "wood"],
   "thumbnail": "images/thumbnail.jpg",
-  "blender": {
-    "tested": "5.3"
+  "blender": {"tested": "5.3"},
+  "presets": [
+    {
+      "id": "forked-stake-950-a",
+      "name": "Forked stake 950 A",
+      "offer": {"kind": "node_group", "name": "Forked stake"},
+      "settings": {"Seed": 1}
+    },
+    {
+      "id": "forked-stake-950-b",
+      "name": "Forked stake 950 B",
+      "offer": {"kind": "node_group", "name": "Forked stake"},
+      "settings": {"Seed": 2, "Thickness": 0.034, "Fork angle": 1.05, "Lean": -0.25}
+    },
+    {
+      "id": "short-stake-600",
+      "name": "Short stake 600",
+      "offer": {"kind": "node_group", "name": "Forked stake"},
+      "settings": {"Seed": 3, "Length": 0.6, "Above ground": 0.35, "Thickness": 0.028, "Point": 0.15, "Prongs": 0.09}
+    },
+    {
+      "id": "tall-stake-1700",
+      "name": "Tall stake 1700",
+      "offer": {"kind": "node_group", "name": "Forked stake"},
+      "settings": {"Seed": 4, "Length": 1.7, "Above ground": 1.3, "Thickness": 0.05, "Point": 0.28, "Prongs": 0.18}
+    }
+  ],
+  "interface": {
+    "offers": [
+      {
+        "name": "Forked stake",
+        "kind": "node_group",
+        "file": "Forked stake.blend",
+        "settings": [
+          {
+            "name": "Detail",
+            "type": "choice",
+            "default": "Hero",
+            "choices": ["Hero", "Standard", "Background"],
+            "description": "Hero for close-ups, Standard for a few metres away, Background for filling a scene"
+          },
+          {
+            "name": "Length",
+            "type": "number",
+            "unit": "m",
+            "default": 0.95,
+            "min": 0.1,
+            "max": 10.0,
+            "description": "From the point to the bottom of the fork"
+          },
+          {
+            "name": "Above ground",
+            "type": "number",
+            "unit": "m",
+            "default": 0.65,
+            "min": 0.02,
+            "max": 10.0,
+            "description": "From the origin to the bottom of the fork"
+          },
+          {"name": "Thickness", "type": "number", "unit": "m", "default": 0.036, "min": 0.005, "max": 0.5},
+          {
+            "name": "Point",
+            "type": "number",
+            "unit": "m",
+            "default": 0.2,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "Length of the sharpened end"
+          },
+          {
+            "name": "Fork angle",
+            "type": "number",
+            "unit": "rad",
+            "default": 0.95,
+            "min": 0.3,
+            "max": 1.7,
+            "description": "Between the two prongs"
+          },
+          {
+            "name": "Prongs",
+            "type": "number",
+            "unit": "m",
+            "default": 0.13,
+            "min": 0.02,
+            "max": 3.0,
+            "description": "Length above the fork"
+          },
+          {"name": "Lean", "type": "number", "default": 0.1, "min": -1.0, "max": 1.0, "description": "Turns both prongs to one side"},
+          {"name": "Seed", "type": "integer", "default": 1, "min": 0, "max": 100000, "description": "A different stake for each number"},
+          {"name": "Crookedness", "type": "number", "unit": "factor", "default": 0.5, "min": 0.0, "max": 1.0},
+          {
+            "name": "Unevenness",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.5,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "Bumps and swellings"
+          },
+          {
+            "name": "Knots",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.5,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "Stubs where twigs were cut off"
+          },
+          {
+            "name": "Bark missing",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.15,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "Patches where bare wood shows"
+          },
+          {
+            "name": "Bark picture",
+            "type": "number",
+            "unit": "m",
+            "default": 0.9,
+            "min": 0.05,
+            "max": 10.0,
+            "description": "The width of your bark texture, so it wraps round without a seam"
+          }
+        ],
+        "slots": ["Bark", "Wood", "End grain"],
+        "attributes": ["UVMap", "cavity", "grime", "wear"]
+      },
+      {"name": "Forked stake", "kind": "object", "file": "Forked stake.blend"}
+    ]
   }
 }

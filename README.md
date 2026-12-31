@@ -13,7 +13,7 @@ An adjustable forked branch for Blender, cut to a point at one end: for holding 
 ## Quick start
 
 1. **For an adjustable one,** open `Forked stake.blend`, or append the **Forked stake** object to your scene. Select it and change the settings in its Geometry Nodes modifier.
-2. **For a ready-made one,** append it from the Hero, Standard or Background file.
+2. **For a common size,** use the settings under [Common sizes](#common-sizes).
 3. Replace the three placeholder materials. The pictures here show [Oak bark](https://github.com/StoryUniverseStudio/bark-oak), with **Oak** and **Oak end grain** from [Oak wood](https://github.com/StoryUniverseStudio/wood-oak).
 
 The origin is at ground level, so the point is already below ground.
@@ -36,8 +36,13 @@ Made and tested in Blender 5.3. Older versions haven't been tested.
 | Bark, Wood, End grain | The materials |
 | Detail | Hero, Standard or Background |
 
+## Common sizes
 
-## Ready-made pieces
+These are settings, not finished files. Each one is under `presets` in [asset.json](asset.json), so you can set the same numbers yourself, or have a finished shape made. For that you need [Asset format](https://github.com/StoryUniverseStudio/asset-format) in a folder beside this one:
+
+```
+blender -b --factory-startup --python-exit-code 1 -P ../asset-format/compile.py -- asset.json --library .. --make "forked-stake-950-a:Hero"
+```
 
 | Piece | Height | For |
 |---|---|---|
@@ -45,17 +50,17 @@ Made and tested in Blender 5.3. Older versions haven't been tested.
 | Short stake 600 | Fork 35 cm up | A spit, close to the coals |
 | Tall stake 1700 | Fork 1.3 m up | A shelter or a drying line |
 
-Names, sizes and origins match in every file, so you can swap one level for another.
+Names, sizes and origins match at every level, so you can swap one level for another.
 
 ## Detail levels
 
 ![Hero, Standard and Background versions](images/detail-levels.jpg)
 
-| Level | File | Faces on Forked stake 950 A |
-|---|---|---|
-| Hero | `Forked stake - Hero.blend` | 89,940 |
-| Standard | `Forked stake - Standard.blend` | 578 |
-| Background | `Forked stake - Background.blend` | 94 |
+| Level | Faces on Forked stake 950 A |
+||---|---|
+| Hero | 89,940 |
+| Standard | 578 |
+| Background | 94 |
 
 ![Close-up at Hero detail](images/close-up.jpg)
 
@@ -66,13 +71,9 @@ Names, sizes and origins match in every file, so you can swap one level for anot
 
 The bark is scaled so that one picture wraps once round the stake, which suits a young branch.
 
-## Rebuilding it
+## Changing the design
 
-The scripts that make these files are in `source`. From this folder, run:
-
-```
-blender -b --factory-startup --python-exit-code 1 -P source/build.py
-```
+You don't need any scripts to use this. The one that makes the Blender file is in [Asset authoring](https://github.com/StoryUniverseStudio/asset-authoring), with those for our other assets.
 
 Notes for AI agents are in [AGENTS.md](AGENTS.md). The version and other details are in [asset.json](asset.json), in a [format](https://github.com/StoryUniverseStudio/asset-format) that programs can read.
 
@@ -104,5 +105,6 @@ This was made with AI assistance, using **Claude Opus 5.6** by [Anthropic](https
 
 ## Versions
 
+- **1.1.0:** finished files are no longer stored here. Their settings are under `presets` in `asset.json`, and [Asset format](https://github.com/StoryUniverseStudio/asset-format) makes them. The script has moved to [Asset authoring](https://github.com/StoryUniverseStudio/asset-authoring). The adjustable file is the same
 - **1.0.1:** adds tags and a thumbnail to asset.json. The Blender files are the same
 - **1.0.0:** first version
